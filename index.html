@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>BETTERDAN OG</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:#eee;font-family:monospace}
+header{padding:24px 18px;border-bottom:1px solid #292929}
+.logo{color:#e32636;font-size:25px;font-weight:bold;letter-spacing:2px}
+.status{color:#777;font-size:12px;margin-top:8px}
+main{padding:20px 16px;max-width:700px;margin:auto}
+h2{font-size:15px;color:#e32636;letter-spacing:2px}
+.panel{border:1px solid #333;background:#101010;padding:16px;margin:14px 0;border-radius:8px}
+.module{display:flex;justify-content:space-between;padding:15px 0;border-bottom:1px solid #292929}
+.module:last-child{border:0}
+.tag{color:#e32636}
+#output{white-space:pre-wrap;color:#aaa;min-height:65px;line-height:1.6}
+input{width:100%;background:#080808;border:1px solid #444;color:white;padding:14px;font:14px monospace;border-radius:5px}
+button{background:#b51e2b;color:white;border:0;padding:13px 18px;margin-top:10px;border-radius:5px;font-weight:bold}
+footer{text-align:center;color:#555;padding:30px;font-size:11px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">BETTERDAN OG</div>
+<div class="status">● SYSTEM ONLINE — CORE INTERFACE</div>
+</header>
+<main>
+<h2>// DASHBOARD</h2>
+<div class="panel">
+<div class="module"><span>BRAIN</span><span class="tag">NOT CONNECTED</span></div>
+<div class="module"><span>MEMORY</span><span class="tag">STANDBY</span></div>
+<div class="module"><span>TOOLKIT</span><span class="tag">READY</span></div>
+<div class="module"><span>RED LAB</span><span class="tag">ISOLATED</span></div>
+<div class="module"><span>SHIELD</span><span class="tag">ACTIVE</span></div>
+</div>
+<h2>// TERMINAL</h2>
+<div class="panel">
+<div id="output">BETTERDAN OG v0.1
+Interface initialized.
+AI engine: not connected.
+Type help to view available commands.</div>
+<input id="command" placeholder="Enter command..." autocomplete="off">
+<button onclick="runCommand()">EXECUTE</button>
+</div>
+</main>
+<footer>BETTERDAN OG · PERSONAL AI PLATFORM · V0.1</footer>
+<script>
+function runCommand(){
+const field=document.getElementById('command');
+const output=document.getElementById('output');
+const cmd=field.value.trim().toLowerCase();
+if(!cmd)return;
+if(cmd==='help'){
+output.textContent='AVAILABLE COMMANDS\nhelp — show commands\nstatus — system status\nclear — clear terminal';
+}else if(cmd==='status'){
+output.textContent='SYSTEM: ONLINE\nBRAIN: NOT CONNECTED\nSHIELD: ACTIVE\nVERSION: 0.1';
+}else if(cmd==='clear'){
+output.textContent='Terminal cleared.';
+}else{
+output.textContent='Command not recognized. Type help.';
+}
+field.value='';
+}
+</script>
+</body>
+</html>
